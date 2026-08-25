@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Data & logs
+data/
+*.db
+eval_results.json
+
+# Model artifacts
+qlora-adapter/
+*.bin
+*.safetensors
+*.pt
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db

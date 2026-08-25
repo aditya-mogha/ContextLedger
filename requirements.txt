@@ -1,0 +1,21 @@
+# Core
+fastapi
+uvicorn
+pydantic
+
+# LangGraph
+langgraph>=0.2.0
+
+# RAG Pipeline (Week 4)
+sentence-transformers
+faiss-cpu
+rank-bm25
+numpy
+
+# Fine-tuned Model (Week 5) — CPU inference
+torch
+transformers
+peft
+
+# Logging
+sqlalchemy
