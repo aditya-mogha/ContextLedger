@@ -77,8 +77,8 @@ def load_model():
             _model.eval()
         except ImportError:
             logger.warning("peft not installed — skipping adapter loading")
-        except Exception as e:
-            logger.warning("Failed to load adapter: %s", e)
+        except Exception:
+            logger.warning("Failed to load adapter", exc_info=True)
 
     return _model, _tokenizer
 

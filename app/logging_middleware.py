@@ -1,6 +1,6 @@
 import os
 import sqlite3
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 
 def init_log_db(db_path: str = 'data/logs.db') -> None:
@@ -61,7 +61,7 @@ def log_request(
     """
     tokens = estimate_tokens(input_query + final_answer)
     cost = estimate_cost(tokens)
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
     
     with sqlite3.connect(db_path) as conn:
         cursor = conn.cursor()
@@ -121,7 +121,7 @@ def get_metrics(db_path: str = 'data/logs.db') -> dict:
             metrics['p95_latency_ms'] = float(row['latency_ms'] or 0.0)
             
         # Requests last hour
-        one_hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        one_hour_ago = (datetime.now(UTC) - timedelta(hours=1)).isoformat()
         cursor.execute('SELECT COUNT(*) as cnt FROM request_logs WHERE timestamp >= ?', (one_hour_ago,))
         row = cursor.fetchone()
         metrics['requests_last_hour'] = row['cnt'] if row else 0
@@ -148,7 +148,7 @@ def get_hourly_stats(db_path: str = 'data/logs.db', hours: int = 24) -> list[dic
     if not os.path.exists(db_path):
         return []
 
-    time_limit = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+    time_limit = (datetime.now(UTC) - timedelta(hours=hours)).isoformat()
     
     with sqlite3.connect(db_path) as conn:
         conn.row_factory = sqlite3.Row

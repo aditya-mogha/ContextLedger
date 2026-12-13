@@ -22,7 +22,7 @@ def dense_retrieve(
 ) -> list[dict]:
     """Dense-only retrieval using FAISS inner product."""
     q_emb = embed_model.encode([query], normalize_embeddings=True).astype("float32")
-    scores, idxs = index_bundle["faiss"].search(q_emb, top_k)
+    _, idxs = index_bundle["faiss"].search(q_emb, top_k)
     return [index_bundle["chunks"][i] for i in idxs[0] if i != -1]
 
 def hybrid_retrieve(

@@ -97,8 +97,8 @@ def planner(state: AgentState) -> dict:
             # Parse lines that look like questions
             lines = [l.strip().lstrip("0123456789.-) ") for l in response.split("\n") if l.strip()]
             sub_steps = [l for l in lines if len(l) > 10]
-    except Exception as e:
-        logger.debug("LLM decomposition failed, using heuristic: %s", e)
+    except Exception:
+        logger.debug("LLM decomposition failed, using heuristic", exc_info=True)
     
     # Fallback to heuristic if LLM didn't produce good results
     if len(sub_steps) < 1:
@@ -203,8 +203,8 @@ def executor(state: AgentState) -> dict:
             )
             draft_answer = generate(prompt, max_new_tokens=200)
             trace.append("[executor] Generated answer using fine-tuned model")
-    except Exception as e:
-        logger.debug("LLM generation failed, using extractive: %s", e)
+    except Exception:
+        logger.debug("LLM generation failed, using extractive", exc_info=True)
     
     if not draft_answer:
         from rag_pipeline.generator import generate_answer
